@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { projects } from '@/data/data';
 
 export default function Home() {
   return (
@@ -41,67 +42,24 @@ export default function Home() {
           <Link href="/portfolio" className="text-sm border-b border-primary/20 pb-1 hover:border-primary transition-colors">View All Projects</Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-y-16">
-          {/* Project 1 */}
-          <div className="group cursor-pointer">
-            <div className="overflow-hidden rounded-lg aspect-[4/5] mb-6 relative">
-              <div className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" aria-label="Modern nordic house exterior with snow and warm lighting" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdg3hM9kkK7Glm_VlQ9StwVwj7nWm5lpoQAxhXvPYe_q72Fd5ygyeG1ufkmvJFmWvB79oaJgyjJ1nV2u3VMveYdMS4-eX32Y8f2_BQ0jZC2x79g9EHvOC4_s0P5Okr5N1BaTuOn9NRHmuCPAeeABZecTLx0a2DTQhvtrgoxs2atPNYOgm8MbONtQ5MNFDdYBxCSCpK0dbuSpV7vBN9QzHUgau7LIKjD6eilSiwD3AV3FEmItdvvnAoY7CCf1KPZQ0h8t2QiEwNCUxn')" }}></div>
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+          {projects.slice(0, 6).map((project, index) => (
+            <div key={project.id} className={`group cursor-pointer ${index === 1 || index === 4 ? 'lg:translate-y-16' : ''}`}>
+              <Link href="/portfolio">
+                <div className="overflow-hidden rounded-lg aspect-[4/5] mb-6 relative">
+                  <div
+                    className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    aria-label={project.title}
+                    style={{ backgroundImage: `url('${project.gallery[0].image}')` }}
+                  ></div>
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-xl font-medium text-primary">{project.title}</h3>
+                  <p className="text-sm text-gray-500 font-light">{project.type} — {project.location}</p>
+                </div>
+              </Link>
             </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-medium text-primary">The Nordic House</h3>
-              <p className="text-sm text-gray-500 font-light">Residential — Oslo, Norway</p>
-            </div>
-          </div>
-          {/* Project 2 */}
-          <div className="group cursor-pointer lg:translate-y-16">
-            <div className="overflow-hidden rounded-lg aspect-[4/5] mb-6 relative">
-              <div className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" aria-label="Clean minimalist public library interior with bookshelves" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBBDqB-JqwrILKSITDpFouBE7Uu0DRIdh5zeLEujTBfGi90D8fUB2N3XA1hrg9nDa9Ln0rtmRP9ic6FD8ePK5R2qMrkFu9Y4tY_6W9I9Ks7BgEAyLlCG2bsfLFv7VEISbd-3OyusMbnbQ_j6blSviB6yn41Sfd-zzTELbEaeN7j9wjcff_0lyx4ujrbtLdjPzBXhEUlv_vnCA0VT_Vbjz2PdY9yiSNPMgRUGq3pg69n7K9Dx6qmjMjOHBGlEAfjqgZyaZeQYf9ahtm')" }}></div>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-medium text-primary">Oslo Public Library</h3>
-              <p className="text-sm text-gray-500 font-light">Public — Oslo, Norway</p>
-            </div>
-          </div>
-          {/* Project 3 */}
-          <div className="group cursor-pointer">
-            <div className="overflow-hidden rounded-lg aspect-[4/5] mb-6 relative">
-              <div className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" aria-label="Wooden retreat cabin in a dense misty forest" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSMJXS3HquL0k8G0uoimeoL9GEyb-fgTo23h5yRefvmzEepkbGfz2nuhHIdHrTzF6q6I3cRuFTMquYZQD-xOXvsp1aoQTBJRJXV2pkBeit2fU6LC0zF07ku2nCl0oqJKmitxLLs16QeKHZHIvd4aQ2EQfaQB_qNsAOX4_4iHD9ivFcHXbKOL3ixrO96VCgM0dPErmzPpWBkm9sUNaTEtYPfMwAVuMUze8PR6I8N1liJrk975XN_HZYB6N8Y5RTSMmv2C5vapjlaxSm')" }}></div>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-medium text-primary">Forest Retreat</h3>
-              <p className="text-sm text-gray-500 font-light">Hospitality — Kyoto, Japan</p>
-            </div>
-          </div>
-          {/* Project 4 */}
-          <div className="group cursor-pointer">
-            <div className="overflow-hidden rounded-lg aspect-[4/5] mb-6 relative">
-              <div className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" aria-label="Minimalist concrete interior with large windows and light" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPGVQylxrLduUm1KOdThiQmUhjibTQQIGWVNpdU7Wc41RqMPAcU_W4ah5SY3Hne939ASm5XLAi6Orlfbec3KVW0Vi4od2lin_MfypRcwtayLVwdcvu06sq4vlkUWJYbAq5k9JcEeCVzevcxYnJ9IZOHMMWMcnm1Nbrxw9Dc2UnmDZDH_A4XKeYwHJOKNR7fTeaV_M_GTC_Ws3WTvdZoLj0KRY40jIvU3tfHqgup9ddXZGsztMgDPItlzrdGM5W3IHW9VMIgzYFhGE_')" }}></div>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-medium text-primary">Urban Loft</h3>
-              <p className="text-sm text-gray-500 font-light">Residential — New York, USA</p>
-            </div>
-          </div>
-          {/* Project 5 */}
-          <div className="group cursor-pointer lg:translate-y-16">
-            <div className="overflow-hidden rounded-lg aspect-[4/5] mb-6 relative">
-              <div className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" aria-label="Museum hallway with dramatic lighting and white walls" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVrGpAND7GaDHZnF1AuWmzFcUEUOYDrBYbivcarC_FIfjrnTpzoW1_jTmb_pVQxQNLJraXyCIeY6EIBarHKd4o6PIi_pvzP3XEuVNu4pZQvTEMa9JElcJhFiDyZn5we7mvRcCzwQlm_pw80najyrqpZJ-8vRpTa2K5WGu-GhP_RgQ8_lgcoPjS7aXjKx4XZG4ar5RW7gB9IOsO4xXEL94CVLxGUOeC0sIHjtpm1oGIfDl6YBE9MSWftBbtpRbNKOwR0q9xhjb0ETlK')" }}></div>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-medium text-primary">Modern Art Gallery</h3>
-              <p className="text-sm text-gray-500 font-light">Cultural — Berlin, Germany</p>
-            </div>
-          </div>
-          {/* Project 6 */}
-          <div className="group cursor-pointer">
-            <div className="overflow-hidden rounded-lg aspect-[4/5] mb-6 relative">
-              <div className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" aria-label="Sustainable eco-friendly villa with green roof" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCA9BP-jf-U0aG1q2Qtpiu8yEioYpu9CMZJeHa9p1GVEEQfhvp5VzLdA_ZIRf9Pn1S_ZsdLcchafxoD3YyKnH0fVP6UfRy1wj5MNw181eNpgkvioxELlk9_iPG6ocFTZenKEP6MKOJo1M7sdqNQ3cJsyL50aC0u1mebbUDc3XTmzgzrHzAecEgOoNVv-d08T4yfNH0IRjsCJbxNSVfzjnUu87zU9vltw6YPWtba-LYhZ_G5FOHYlPslUfwRI59ecNkAqHdXl2tnosum')" }}></div>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-medium text-primary">Eco Villa</h3>
-              <p className="text-sm text-gray-500 font-light">Residential — Bali, Indonesia</p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
