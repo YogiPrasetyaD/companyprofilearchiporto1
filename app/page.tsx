@@ -180,7 +180,7 @@ export default function Home() {
           <span className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-6 block">Get in Touch</span>
           <h2 className="text-4xl md:text-5xl font-light mb-8">Ready to start your project?</h2>
           <p className="text-lg text-gray-500 font-light mb-12 max-w-xl mx-auto">
-            We are currently accepting new projects for 2024. Reach out to discuss how we can bring your vision to life.
+            We are currently accepting new projects for 2026. Reach out to discuss how we can bring your vision to life.
           </p>
           <div className="flex flex-col md:flex-row gap-8 justify-center items-center mb-12">
             <a href="mailto:hello@archi.studio" className="text-xl font-medium hover:text-gray-600 transition-colors">hello@archi.studio</a>

@@ -9,7 +9,7 @@ export default function Footer() {
                     <div className="max-w-xs">
                         <Link href="/" className="text-2xl font-bold tracking-[0.05em] uppercase block mb-6">Archi Studio</Link>
                         <p className="text-gray-400 text-sm leading-relaxed">
-                            A multidisciplinary architecture and design studio based in New York, focused on creating spaces that breathe.
+                            A multidisciplinary architecture and design studio based in Bali, focused on creating spaces that breathe.
                         </p>
                     </div>
                     <div className="flex gap-8 md:gap-16">
@@ -29,7 +29,7 @@ export default function Footer() {
                     </div>
                 </div>
                 <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-gray-100 text-xs text-gray-400">
-                    <p>© 2024 Archi Studio. All rights reserved.</p>
+                    <p>© 2026 Archi Studio. All rights reserved.</p>
                     <div className="flex gap-6 mt-4 md:mt-0">
                         <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
                         <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>

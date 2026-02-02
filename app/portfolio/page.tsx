@@ -23,7 +23,7 @@ export default function Portfolio() {
                         <p className="text-lg md:text-xl font-light text-port-text-muted max-w-md leading-relaxed">
                             A curated selection of architectural works exploring space, light, and material honesty.
                         </p>
-                        <span className="font-mono text-xs text-port-text-muted uppercase tracking-widest">Selected Works 2020 — 2024</span>
+                        <span className="font-mono text-xs text-port-text-muted uppercase tracking-widest">Selected Works 2024 — 2026</span>
                     </div>
                 </div>
             </section>

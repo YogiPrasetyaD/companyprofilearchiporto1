@@ -35,8 +35,8 @@ export default function Contact() {
                                 className="text-xl md:text-2xl font-light leading-relaxed hover:text-port-primary transition-colors group block"
                             >
                                 <span className="group-hover:underline decoration-1 underline-offset-4">
-                                    123 Architecture Lane<br />
-                                    New York, NY 10012
+                                    Jl. Raya Seminyak No. 123<br />
+                                    Bali, Indonesia
                                 </span>
                                 <span className="block mt-2 text-xs font-mono uppercase tracking-wider text-port-text-muted">Open in Maps ↗</span>
                             </a>
